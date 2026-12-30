@@ -13,7 +13,7 @@ import {
   detectDominantColor,
   parseProductUrlClues,
   suggestOutfitsFromWardrobe
-} from './store.js';
+} from './store.js?v=31';
 import {
   detectAiProvider,
   getAiProviderLabel,
@@ -21,7 +21,7 @@ import {
   testAiConnection,
   analyzeGarmentPhoto,
   generateAiOutfits
-} from './ai.js';
+} from './ai.js?v=31';
 
 const MOODS = ['Relaxed', 'Polished', 'Bold', 'Cozy'];
 const WEATHERS = ['Warm', 'Sunny', 'Rainy', 'Cool'];
@@ -638,7 +638,9 @@ function renderAll() {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=31', { updateViaCache: 'none' })
+    .then((reg) => reg.update().catch(() => {}))
+    .catch(() => {});
 }
 
 function bindEvents() {

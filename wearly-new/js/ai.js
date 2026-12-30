@@ -2,7 +2,7 @@
 // Supports Google Gemini and OpenAI directly from the user's own browser.
 // Each user's personal key stays stored privately on their own device only.
 
-const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const OPENAI_MODEL = 'gpt-4o-mini';
 
 export const GEMINI_KEY_URL = 'https://aistudio.google.com/apikey';
