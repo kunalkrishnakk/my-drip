@@ -10,7 +10,7 @@ export const OPENAI_KEY_URL = 'https://platform.openai.com/api-keys';
 
 export function detectAiProvider(apiKey) {
   const key = String(apiKey || '').trim();
-  if (key.startsWith('AIza')) return 'gemini';
+  if (key.startsWith('AQ.') || key.startsWith('AIza')) return 'gemini';
   if (key.startsWith('sk-')) return 'openai';
   return null;
 }
@@ -145,7 +145,7 @@ export async function testAiConnection(aiSettings) {
   }
   const provider = aiSettings?.provider || detectAiProvider(apiKey);
   if (!provider) {
-    throw new Error("That doesn't look like a Gemini key (starts with AIza) or an OpenAI key (starts with sk-).");
+    throw new Error("That doesn't look like a Gemini key (starts with AQ. or AIza) or an OpenAI key (starts with sk-).");
   }
 
   if (provider === 'openai') {

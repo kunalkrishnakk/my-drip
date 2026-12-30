@@ -1592,7 +1592,7 @@ async function verifyAndSaveAiKey(inputEl, errorEl) {
 
   const provider = detectAiProvider(apiKey);
   if (!provider) {
-    errorEl.textContent = "That doesn't look like a Gemini key (starts with AIza) or an OpenAI key (starts with sk-).";
+    errorEl.textContent = "That doesn't look like a Gemini key (starts with AQ. or AIza) or an OpenAI key (starts with sk-).";
     errorEl.hidden = false;
     return;
   }
