@@ -1,11 +1,11 @@
-const CACHE_NAME = 'wearly-new-shell-v30';
+const CACHE_NAME = 'wearly-new-shell-v31';
 const APP_SHELL = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/store.js',
-  './js/ai.js',
-  './js/app.js',
+  './css/styles.css?v=31',
+  './js/store.js?v=31',
+  './js/ai.js?v=31',
+  './js/app.js?v=31',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -33,7 +33,7 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first so GitHub Pages updates always show immediately when online,
+// Network-first with no-store so GitHub Pages updates always show immediately when online,
 // falling back cleanly to the offline cache when there is no internet.
 self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: 'no-store' })
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
